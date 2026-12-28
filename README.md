@@ -26,14 +26,26 @@ Holding each clinical query fixed while perturbing support labels, requested str
 
 ```text
 MedICL-Bench/
-├── medicl_bench/          # Core library: 43-target catalog, data I/O, contour codec, metrics, prompts, API clients
+├── medicl_bench/        # Core library: 43-target catalog, data I/O, contour codec, metrics, prompts, API clients
 ├── scripts/             # Dataset preparation, manifest builders, open/API inference runners, and scoring utilities
+├── manifests/           # 7 formal evaluation manifests (metadata & splits only; no raw clinical images)
 ├── analysis/            # De-identified offline result vectors, audit checks, and publication figure scripts
 ├── assets/              # Overview figure for documentation
 ├── requirements.txt     # Python dependencies
 ├── .env.example         # Environment variable template (API endpoints & local paths)
 └── LICENSE              # MIT License (code only; source datasets follow original terms)
 ```
+
+## Released Evaluation Artifacts (`v1.0.0`)
+
+To keep `git clone` fast while supporting end-to-end auditing, **formal manifests** are tracked directly in [`manifests/`](manifests/README.md), and the **54,716 deduplicated formal model predictions and 5,244 binary predicted masks** are hosted on [GitHub Releases (`v1.0.0`)](https://github.com/xiangyuli-bio/MedICL-Bench/releases/tag/v1.0.0):
+
+| Artifact | Size | Contents |
+| :--- | ---: | :--- |
+| [`manifests/`](manifests/README.md) (in repo) | 3.4 MB | All 7 formal evaluation manifests (`lean_151_4shots`, `full_6737_4shots.jsonl.gz`, `controls_226`, `stability_44`, `task1_classification`, `task2_grounding_box`, `task4_negative_slices`). |
+| [`MedICL-Bench_predictions_jsonl_v1.0.0.tar.gz`](https://github.com/xiangyuli-bio/MedICL-Bench/releases/download/v1.0.0/MedICL-Bench_predictions_jsonl_v1.0.0.tar.gz) | 4.82 MB | All **54,716** deduplicated formal prediction records across 7 suites and 13 frozen systems (de-identified, canonical model IDs). |
+| [`MedICL-Bench_predicted_masks_v1.0.0.tar.gz`](https://github.com/xiangyuli-bio/MedICL-Bench/releases/download/v1.0.0/MedICL-Bench_predicted_masks_v1.0.0.tar.gz) | 16.17 MB | **5,244** binary predicted segmentation masks (`{0, 255}` PNGs; no raw clinical images). |
+| [`release_summary_v1.0.0.json`](https://github.com/xiangyuli-bio/MedICL-Bench/releases/download/v1.0.0/release_summary_v1.0.0.json) & [`SHA256SUMS.txt`](https://github.com/xiangyuli-bio/MedICL-Bench/releases/download/v1.0.0/SHA256SUMS.txt) | 10 KB | Exact per-suite / per-system episode and mask counts plus SHA-256 verification checksums. |
 
 ## Quickstart: Offline Verification & Figure Reproduction
 
